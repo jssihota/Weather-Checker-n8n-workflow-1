@@ -1,0 +1,95 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Weather Checker",
+        "formDescription": "Enter a city to see its weather",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "City",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "232879ec-54f6-4920-94b1-f1735ef1919c",
+      "name": "On form submission",
+      "webhookId": "ba6aee99-37da-4f93-a642-0e37eba4f44f"
+    },
+    {
+      "parameters": {
+        "url": "=https://wttr.in/{{ $json.City}}?format=j1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7786c19b-0bbd-4b4c-8d3e-b78d6ce8b333",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Weather Results",
+        "completionMessage": "=Weather for {{ $('On form submission').item.json.City }}:\n\nTemperature: {{ $json.current_condition[0].temp_C }}°C / {{ $json.current_condition[0].temp_F }}°F\nFeels Like: {{ $json.current_condition[0].FeelsLikeC }}°C\nCondition: {{ $json.current_condition[0].weatherDesc[0].value }}\nHumidity: {{ $json.current_condition[0].humidity }}%\nWind: {{ $json.current_condition[0].windspeedKmph }} km/h",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ac0d4cb5-10af-4e4c-8b4c-2b6160bbe45d",
+      "name": "Form",
+      "webhookId": "f7bfdf52-a001-415e-9443-77e6d57e063d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "101502b7-c9c4-4d01-923b-dfb3b2c87d9d",
+  "meta": {
+    "instanceId": "a4d5e23a5a036963f1b964cf6e2d5c63fcd8ea4e2704cf5d7a08e4ee5bd2fe73"
+  },
+  "id": "ofMxbh3GBLX2Ds3F",
+  "tags": []
+}
